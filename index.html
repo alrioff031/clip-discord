@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-solo data-v="18"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr" data-solo data-v="19"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clip Discord</title>
 <meta name="description" content="Réduis tes clips de jeu à moins de 20 Mo, gratuitement, sur ton téléphone.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
@@ -11,134 +11,143 @@ function ask(){if(window.__ok)return;var p=document.getElementById('picktxt');if
 addEventListener('error',function(){if(!window.__ok)setTimeout(function(){if(!window.__ok){if(n<2)go();else ask()}},400)},true);
 setTimeout(ask,15000)})();
 </script>
-<meta name="theme-color" content="#58c7f5">
-<link rel="modulepreload" href="lib-IPAJPRU6.js">
+<meta name="theme-color" content="#4B2A9E">
+<link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="modulepreload" href="lib-IPAJPRU6.js">
 <style>
-/* VOICE everyday gaming tool, quick and friendly
-   IDEA a console memory card: a small thing with a fixed number of blocks
-   PICTURE the card itself, its label window holding the clip and its blocks filling
-   COLOUR sky field, ink-blue card, coral action / TYPE Rubik
-   LAYOUT one column, phone first; card then one big button */
-:root{color-scheme:light dark;--bg:light-dark(#58c7f5,#0b3850);--ink:light-dark(#08222f,#e9f7ff);--card:#10303f;--edge:#1d4a5f;--win:#071a23;--on:#f1fbff;--dim:#a9ccdb;--hot:#ff6a4d;--hotink:#2a0a02}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
-main{max-width:520px;margin:auto;padding:22px 16px 40px}
-h1{font-size:34px;line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 4px}
-.sub{margin:0 0 16px;max-width:34em}
-button,.btn{font:700 17px/1.2 system-ui,sans-serif;min-height:54px;padding:14px 18px;border:0;border-radius:14px;width:100%;display:grid;place-items:center;text-align:center;cursor:pointer}
-.go{background:var(--hot);color:var(--hotink)}.go:active{translate:0 2px}
-.ghost{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;font-size:16px}
-:focus-visible,input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+/* Style violet et pastel, d'après la maquette. Version précédente : branche style-bleu. */
+@font-face{font-family:"DM Sans";src:url(dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{color-scheme:light;--vio:#4B2A9E;--bg:#F7F4FC;--ink:#2B1A55;--mute:#5A4F75;--card:#FDFCFF;--line:#E4DDF3;--go:#4B2A9E;--goink:#FDFCFF;--soft:#EDE7F9;--chip:#E4DDF3;--thumb:#4B2A9E;--link:#4B2A9E;--new:#ECE9B1;--pane:#F7F4FC;--white:#FDFCFF;--dark:#2B1A55;--lav:#DCD3F5;--cell:#6544B8;--y:#ECE9B1;--b:#9DBFDF;--r:#D79BB8;--g:#BCD08E}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#180E33;--ink:#FDFCFF;--mute:#C9BDE8;--card:#2A1B52;--line:#3D2A73;--go:#ECE9B1;--goink:#2B1A55;--soft:#3D2A73;--chip:#3D2A73;--thumb:#8457E0;--link:#DCD3F5;--new:#D79BB8;--pane:#241646}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--vio)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+button{font:800 16px/1.2 "DM Sans",system-ui,sans-serif;width:100%;min-height:54px;padding:8px 14px;border:0;border-radius:20px;display:grid;place-items:center;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{opacity:.85}
+.go{min-height:60px;background:var(--go);color:var(--goink);font-size:20px;font-weight:900}
+.ghost{background:var(--chip);color:var(--ink);font-size:17px}
+.text{min-height:44px;background:transparent;color:var(--link)}
+.msg{margin:0;padding:14px 16px;border-radius:20px;background:var(--soft);color:var(--ink);line-height:1.35}.msg:empty{display:none}
+:focus-visible,input:focus-visible+span{outline:3px solid #8457E0;outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><main>
-<style>
-.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}.head h1{margin:0;font-size:clamp(27px,8vw,34px)}
-#cfgbtn{flex:none;width:auto;min-width:48px;min-height:48px;padding:0;border-radius:24px;background:var(--card);color:var(--on);display:flex;align-items:center;justify-content:center;gap:8px;position:relative;font-size:16px}
-#cfgbtn svg{width:24px;height:24px;flex:none}#cfgbtn img{width:48px;height:48px;border-radius:50%;display:block}
-#cfgbtn.todo{padding:0 16px 0 12px;background:var(--hot);color:var(--hotink)}
-#cfgbtn:not(.todo)::after{content:"";position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#3ddc84;border:3px solid var(--bg)}
-</style>
-<div class="head"><h1>Clip Discord</h1><button id="cfgbtn" type="button" aria-haspopup="dialog" aria-label="Réglages Discord" hidden><svg id="cfgico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><img id="cfgava" alt="" hidden><span id="cfglab" hidden>Configurer</span></button></div>
-<p class="sub">Ta vidéo est réduite sur ton téléphone, gratuitement. Elle ne part que si tu l'envoies.</p>
-<style>
-.card{background:var(--card);color:var(--on);border-radius:20px;padding:16px;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);display:grid;gap:14px}
-.top{display:flex;justify-content:space-between;align-items:center;padding-right:30px;font-weight:700}
-.win{position:relative;background:var(--win);border-radius:12px;aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center}
+/* Haut violet */
+.hero{background:var(--vio);color:var(--white);border-radius:0 0 32px 32px;padding:max(28px,env(safe-area-inset-top)) 20px 24px}
+.in{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+h1{margin:0;font-size:clamp(29px,9.23vw,36px);line-height:1;font-weight:900;letter-spacing:-.033em;white-space:nowrap}
+#cfgbtn{position:relative;flex:none;width:auto;min-width:48px;min-height:48px;padding:0;border-radius:24px;background:var(--y);color:var(--dark);display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px}
+#cfgbtn svg{width:24px;height:24px;flex:none}#cfgbtn img{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
+#cfgbtn.todo{padding:0 14px 0 10px}
+#cfgbtn:not(.todo)::after{content:"";position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#7FD08A;border:3px solid var(--vio)}
+.win{position:relative;height:178px;border-radius:24px;overflow:hidden;background:var(--y)}
 .win video{width:100%;height:100%;object-fit:contain;display:block}
-#pv{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto}
-#pvplay{min-height:0;padding:0;border-radius:0;background:transparent}#pvplay span{width:64px;height:64px;border-radius:50%;background:rgba(4,18,26,.72);display:grid;place-items:center;transition:opacity .25s}#pvplay svg{width:34px;height:34px;grid-area:1/1}
+.pick{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;cursor:pointer;color:var(--dark);font-size:22px;line-height:1.15;font-weight:900;letter-spacing:-.014em;text-align:center}
+.pick svg{width:68px;height:68px}.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.blocks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.blocks i{height:22px;border-radius:6px;background:var(--cell);overflow:hidden;position:relative}
+.blocks i::after{content:"";position:absolute;inset:0;background:var(--c,var(--y));transform-origin:left;transform:scaleX(var(--f,0));transition:transform .2s}
+.read{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0}
+.read b{font-size:24px;line-height:1;font-weight:900;white-space:nowrap}.read span{font-size:15px;color:var(--lav)}
+/* Lecteur */
+#pv{position:absolute;inset:0;display:grid;grid-template-rows:1fr 40px}
+#pvplay{min-height:0;padding:0;border-radius:0;background:transparent}#pvplay:active{opacity:1}
+#pvplay span{width:64px;height:64px;border-radius:50%;background:var(--white);display:grid;place-items:center;transition:opacity .25s}#pvplay svg{width:36px;height:36px;grid-area:1/1}
 #pv .ic2,#pv.on .ic1{display:none}#pv.on .ic2{display:block}#pv.on #pvplay span{opacity:0}#pv.on #pvplay:active span{opacity:1}
-.pvb{display:flex;align-items:center;gap:10px;padding:0 12px;background:rgba(4,18,26,.72);color:#f1fbff;font-size:14px;font-variant-numeric:tabular-nums}.pvb span{flex:none;min-width:32px}#pvd{text-align:right}
-#pvseek{height:38px}#pvseek::-webkit-slider-runnable-track{height:5px;background:linear-gradient(90deg,var(--hot) var(--p,0%),rgba(255,255,255,.35) var(--p,0%))}#pvseek::-webkit-slider-thumb{width:18px;height:18px;margin-top:-6.5px;border-width:0;background:#fff}
-.pick{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:18px;text-align:center;padding:12px}
-.pick svg{width:64px;height:64px}
-.pick input,.hid{position:absolute;opacity:0;width:1px;height:1px}
-.blocks{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
-.blocks i{height:18px;border-radius:4px;background:var(--edge);overflow:hidden;position:relative}
-.blocks i::after{content:"";position:absolute;inset:0;background:var(--hot);transform-origin:left;transform:scaleX(var(--f,0));transition:transform .2s}
-.read{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0}
-.read b{font-size:22px;line-height:1.2;white-space:nowrap}.read span{color:var(--dim);align-self:end}
-</style>
-<section class="card" aria-label="Carte mémoire">
-  <div class="top"><span id="ctitle">Carte Discord</span><span id="ccap">20 Mo</span></div>
-  <div class="win"><video id="vid" playsinline preload="auto" hidden></video>
-    <div id="pv" hidden><button id="pvplay" type="button" aria-label="Lire l'extrait"><span><svg class="ic1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="#fff"/></svg></span></button>
-      <div class="pvb"><span id="pvt">0:00</span><input type="range" id="pvseek" min="0" max="1" step="0.05" value="0" aria-label="Position dans l'extrait"><span id="pvd">0:00</span></div></div>
-    <label class="pick" id="pick"><input type="file" id="file" accept="video/*,.mp4,.mov,.webm,.mkv"><span class="hid"></span>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ff6a4d"/><path d="M32 18v28M18 32h28" stroke="#2a0a02" stroke-width="6" stroke-linecap="round"/></svg>
-      <span id="picktxt">Chargement…</span></label></div>
-  <div><div class="blocks" id="blocks" aria-hidden="true"></div></div>
-  <p class="read" id="read"><b id="big">Vide</b><span id="small">1 bloc = 1 Mo</span></p>
-</section>
-<style>
-.step{display:grid;gap:14px;margin-top:16px}
-fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:700;padding:0;margin-bottom:6px;display:flex;justify-content:space-between;width:100%}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.pvb{display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--dark);color:var(--white);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}#pv.on .pvb{background:rgba(43,26,85,.62)}
+.pvb span{flex:none;min-width:30px}#pvd{text-align:right}
+/* États */
+[data-step=edit] .hero{padding-bottom:22px}[data-step=edit] .in{gap:16px}[data-step=edit] .blocks{display:none}[data-step=edit] .read b{font-size:28px;letter-spacing:-.02em}
+[data-step=edit] .win,[data-step=work] .win{height:auto;aspect-ratio:350/197;background:var(--dark)}
+[data-step=done] .win{height:min(286px,36vh);background:var(--dark)}
+[data-step=work] body,[data-step=done] body{background:var(--vio)}
+[data-step=work] .hero,[data-step=done] .hero{flex:1;border-radius:0}
+[data-step=work] .in,[data-step=done] .in{gap:20px}
+[data-step=work] .read,[data-step=done] .read{order:1;flex-direction:column;align-items:flex-start;gap:6px}
+[data-step=work] .blocks,[data-step=done] .blocks{order:2}
+[data-step=work] .read b,[data-step=done] .read b{font-size:clamp(58px,19.5vw,76px);line-height:.95;letter-spacing:-.04em}
+[data-step=work] .read span,[data-step=done] .read span{font-size:17px}
+/* Bas */
+.step{width:100%;max-width:520px;margin:0 auto;padding:18px 20px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.sheet{max-width:none;padding:24px max(20px,calc(50% - 240px)) max(28px,env(safe-area-inset-bottom));background:var(--bg);border-radius:32px 32px 0 0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.duo button{min-height:50px;padding:6px 8px;border-radius:18px;font-size:16px;color:var(--dark)}#redo{background:var(--b)}#other2{background:var(--new)}
+#direct{min-height:64px;font-size:22px}
+fieldset{border:0;margin:0;padding:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 .seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0}
-.seg span{display:grid;place-items:center;min-height:46px;border-radius:12px;background:color-mix(in srgb,var(--ink) 12%,transparent);font-weight:500;text-align:center;padding:4px 6px;line-height:1.2}
-.seg input:checked+span{background:var(--card);color:var(--on);font-weight:700}
-input[type=range]{width:100%;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none}
-input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--card)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--hot);border:4px solid #fff}
-input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--card)}
-input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--hot);border:4px solid #fff}
-.lab output{font-variant-numeric:tabular-nums}
-.msg{margin:0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
-</style>
+.seg span{display:grid;place-items:center;min-height:46px;border-radius:23px;background:var(--chip);font-size:15px;font-weight:800;line-height:1.15;text-align:center;padding:4px 6px}
+.seg input:checked+span{background:var(--go);color:var(--goink)}
+.sl{display:flex;flex-direction:column;gap:10px;padding:14px 16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.sl label{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:800}.sl output{font-size:22px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:30px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--fill,var(--line)) calc(15px + (100% - 30px)*var(--p,0)),var(--line) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--white);border:5px solid var(--thumb)}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--white);border:5px solid var(--thumb)}
+#to{--fill:var(--b)}
+#pvseek{flex:1;height:38px}#pvseek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--y) var(--p,0%),var(--cell) 0)}#pvseek::-webkit-slider-thumb{width:14px;height:14px;margin-top:-4px;border:0;background:var(--y)}#pvseek::-moz-range-track{height:6px;background:var(--cell)}#pvseek::-moz-range-thumb{width:14px;height:14px;border:0;background:var(--y)}
+#plan{background:var(--g);color:var(--dark);line-height:1.3;font-weight:700}
+#err{order:0;width:calc(100% - 40px);max-width:480px;margin:14px auto 0;background:var(--y);color:var(--dark);font-weight:700}[data-step=work] #err,[data-step=done] #err{margin:0 auto 18px}
+/* Mes clips */
+#hist{width:100%;max-width:520px;margin:0 auto;padding:20px 20px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;flex:1}
+.hh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#hist h2{margin:0;font-size:26px;line-height:1.1;font-weight:900;letter-spacing:-.023em}#htot{font-size:15px;color:var(--mute)}
+#hlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}#hlist:empty{display:none}
+#hlist li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.th{position:relative;width:96px;height:54px;min-height:0;padding:0;border-radius:12px;overflow:hidden;background:var(--dark)}.th img{width:96px;height:54px;object-fit:cover;display:block}
+.th::after{content:"";position:absolute;left:34px;top:13px;width:28px;height:28px;border-radius:50%;background:#2B1A55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M11 8.5v11l8.5-5.5z' fill='%23FDFCFF'/%3E%3C/svg%3E")}
+.ht{cursor:pointer;display:flex;flex-direction:column;gap:2px}.ht b{font-size:17px;line-height:1.3;font-weight:800}.ht span{font-size:14px;line-height:1.3;color:var(--mute)}
+.ha{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.mini{flex:1 1 88px;width:auto;min-height:44px;padding:4px 6px;border-radius:14px;font-size:15px;background:var(--soft);color:var(--ink)}.mini.hotb{background:var(--go);color:var(--goink)}
+.by{margin:auto 0 0;padding-top:12px;text-align:center;font-size:14px;color:var(--mute)}
+/* Fenêtres */
+#player{width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:0;background:#180E33;color:var(--white)}html:has(dialog[open]){overflow:hidden}
+#pbox{min-height:100%;display:grid;grid-template-rows:auto 1fr;padding:max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom))}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px 10px;font-size:18px;font-weight:800}
+#px,#cfgx{flex:none;width:48px;min-height:48px;padding:0;border-radius:50%}#px svg,#cfgx svg{width:22px;height:22px}#px{background:#3D2A73;color:var(--white)}#cfgx{background:var(--chip);color:var(--ink)}
+#pvid{width:100%;height:calc(100dvh - 90px);object-fit:contain;display:block;background:#180E33}
+#cfg{width:calc(100% - 24px);max-width:496px;margin:max(12px,env(safe-area-inset-top)) auto auto;max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:28px;padding:0 18px;background:var(--pane);color:var(--ink);overscroll-behavior:contain}
+#cfg::backdrop{background:rgba(24,14,51,.78)}
+.ch{position:sticky;top:0;z-index:1;background:var(--pane);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px}
+.ch h2{margin:0;font-size:26px;line-height:1.1;font-weight:900;letter-spacing:-.023em}.ch p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.cb{display:grid;gap:14px;padding:4px 0 20px}.cb>div,#pcode{display:grid;gap:10px}.cb p{margin:0}.cb label{font-weight:700}
+.cb input{font:500 16px/1.3 "DM Sans",system-ui,sans-serif;width:100%;min-height:50px;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.who{display:flex!important;align-items:center;gap:10px}.who img{width:50px;height:50px;border-radius:50%;object-fit:cover;flex:none}
+</style></head><body><main>
+<section class="hero"><div class="in">
+<div class="head"><h1>Clip Discord</h1><button id="cfgbtn" type="button" aria-haspopup="dialog" aria-label="Réglages Discord" hidden><svg id="cfgico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><img id="cfgava" alt="" hidden><span id="cfglab" hidden>Configurer</span></button></div>
+<div class="win"><video id="vid" playsinline preload="auto" hidden></video>
+  <div id="pv" hidden><button id="pvplay" type="button" aria-label="Lire l'extrait"><span><svg class="ic1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10.5-6.5z" fill="#2B1A55"/></svg><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="#2B1A55"/></svg></span></button>
+    <div class="pvb"><span id="pvt">0:00</span><input type="range" id="pvseek" min="0" max="1" step="0.05" value="0" aria-label="Position dans l'extrait"><span id="pvd">0:00</span></div></div>
+  <label class="pick" id="pick"><input type="file" id="file" accept="video/*,.mp4,.mov,.webm,.mkv">
+    <svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="34" fill="#4B2A9E"/><path d="M34 20v28M20 34h28" stroke="#FDFCFF" stroke-width="7" stroke-linecap="round"/></svg>
+    <span id="picktxt">Chargement…</span></label></div>
+<div class="blocks" id="blocks" aria-hidden="true"></div>
+<p class="read" id="read"><b id="big">Vide</b><span id="small">1 bloc = 1 Mo</span></p>
+<span id="ctitle" hidden></span><span id="ccap" hidden></span>
+</div></section>
+<p class="msg" id="err" role="alert" hidden></p>
 <section class="step" id="edit" hidden>
-  <fieldset><legend>Garder</legend><div class="seg" id="keep">
+  <fieldset><legend class="vh">Passage à garder</legend><div class="seg" id="keep">
     <label><input type="radio" name="keep" value="0" checked><span>Tout</span></label>
     <label><input type="radio" name="keep" value="50"><span>Fin, 50 s</span></label>
     <label><input type="radio" name="keep" value="30"><span>Fin, 30 s</span></label></div></fieldset>
-  <div><label class="lab" for="from">Début <output id="fromv">0:00</output></label><input type="range" id="from" min="0" step="0.1" value="0">
-  <label class="lab" for="to">Fin <output id="tov">0:00</output></label><input type="range" id="to" min="0" step="0.1" value="0"></div>
+  <div class="sl"><label for="from">Début <output id="fromv">0:00</output></label><input type="range" id="from" min="0" step="0.1" value="0"></div>
+  <div class="sl"><label for="to">Fin <output id="tov">0:00</output></label><input type="range" id="to" min="0" step="0.1" value="0"></div>
   <p class="msg" id="plan"></p>
   <button class="go" id="start">Compresser</button>
-  <button class="ghost" id="other1">Choisir une autre vidéo</button>
+  <button class="text" id="other1">Choisir une autre vidéo</button>
 </section>
-<section class="step" id="work" hidden>
+<section class="step sheet" id="work" hidden>
   <p class="msg" id="wmsg" role="status">Compression en cours. Si tu sors un instant, elle reprend à ton retour. Ne ferme pas l'appli.</p>
   <button class="ghost" id="cancel">Annuler</button>
 </section>
-<section class="step" id="done" hidden>
+<section class="step sheet" id="done" hidden>
   <button class="go" id="direct" hidden>Publier</button>
+  <p class="msg" id="dmsg" role="status"></p>
   <button class="go" id="save">Envoyer vers Discord</button>
-  <p class="msg" id="dmsg" role="status">Dans le menu qui s'ouvre, touche l'icône Discord puis choisis ton canal. La vidéo ne s'enregistre pas dans ton téléphone.</p>
   <button class="ghost" id="get" hidden>Enregistrer dans mon téléphone</button>
-  <button class="ghost" id="redo">Changer les réglages</button>
-  <button class="ghost" id="other2">Nouvelle vidéo</button>
+  <div class="duo"><button id="redo">Réglages du clip</button><button id="other2">Nouvelle vidéo</button></div>
 </section>
-<p class="msg" id="err" role="alert" style="margin-top:16px" hidden></p>
-<style>
-#hist{margin-top:28px}#hist h2{font-size:22px;line-height:1.1;margin:0;font-weight:800}
-.hh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
-#hlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-#hlist li{background:var(--card);color:var(--on);border-radius:16px;padding:12px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px 12px;align-items:center}
-#hlist img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--win);display:block}
-.th{position:relative;width:96px;min-height:0;padding:0;border-radius:8px;overflow:hidden;background:var(--win)}.th img{display:block}
-.th::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:rgba(4,18,26,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M12 9.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E")}
-.ht{cursor:pointer}
-#player{width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:0;background:#04121a;color:#f1fbff}html:has(#player[open]){overflow:hidden}
-#pbox{min-height:100%;display:grid;grid-template-rows:auto 1fr;padding:max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom))}
-.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px 10px;font-weight:700}
-#px{flex:none;width:48px;min-height:48px;padding:0;border-radius:50%;background:rgba(255,255,255,.16);color:inherit}#px svg{width:22px;height:22px}
-#pvid{width:100%;height:calc(100dvh - 90px);object-fit:contain;display:block;background:#04121a}
-.ht b,.ht span{display:block}.ht span{color:var(--dim);font-size:14px;line-height:1.35}
-.ha{grid-column:1/-1;display:flex;gap:8px}
-.mini{min-height:44px;padding:8px 6px;font-size:15px;border-radius:11px;background:var(--edge);color:var(--on)}.mini.hotb{background:var(--hot);color:var(--hotink)}
-</style>
-<style>
-#cfg{width:calc(100% - 24px);max-width:496px;margin:max(12px,env(safe-area-inset-top)) auto auto;max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:20px;padding:0 16px;background:var(--bg);color:var(--ink);overscroll-behavior:contain}
-#cfg::backdrop{background:rgba(2,16,24,.72)}html:has(#cfg[open]){overflow:hidden}
-.ch{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
-.ch h2{font-size:22px;line-height:1.1;margin:0;font-weight:800}.ch p{margin:2px 0 0;font-size:15px}
-#cfgx{flex:none;width:48px;min-height:48px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 14%,transparent);color:inherit}#cfgx svg{width:22px;height:22px}
-.cb{display:grid;gap:14px;padding:4px 0 18px}.cb>div,#pcode{display:grid;gap:10px}.cb p{margin:0}
-.cb label{font-weight:500}.cb input{font:16px/1.3 system-ui,sans-serif;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--card);background:light-dark(#fff,#071a23);color:light-dark(#08222f,#f1fbff)}
-.who{display:flex!important;align-items:center;gap:10px}.who img{width:48px;height:48px;border-radius:50%;flex:none}
-</style>
 <dialog id="player" aria-labelledby="ptitle"><div id="pbox"><div class="ph"><span id="ptitle"></span><button id="px" type="button" aria-label="Fermer la vidéo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><video id="pvid" playsinline controls></video></div></dialog>
 <dialog id="cfg" aria-labelledby="cfgh"><div class="ch"><div><h2 id="cfgh">Réglages Discord</h2><p>Envoi direct : <span id="cfgst"></span></p></div><button id="cfgx" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cb">
   <div id="setup"><label for="code" id="codelab">Colle l'adresse du webhook, ou le lien donné par un pote</label>
@@ -150,5 +159,5 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <div id="ready" hidden><button class="ghost" id="invite">Copier le lien pour mes potes</button><button class="ghost" id="off">Désactiver l'envoi direct</button></div>
   <p class="msg" id="cfgmsg" role="status" hidden></p>
 </div></dialog>
-<section id="hist" hidden><div class="hh"><h2>Mes clips</h2><span id="htot"></span></div><p class="msg" id="hnote" style="margin-bottom:10px" hidden></p><ul id="hlist"></ul><p style="margin:18px 0 0;font-size:14px;text-align:center">Made by alrioff</p></section>
-</main><script type="module" src="app-2HCGK4XL.js"></script></body></html>
+<section id="hist" hidden><div class="hh"><h2>Mes clips</h2><span id="htot"></span></div><p class="msg" id="hnote" hidden></p><ul id="hlist"></ul><p class="by">Made by alrioff</p></section>
+</main><script type="module" src="app-AR3RZPYU.js"></script></body></html>

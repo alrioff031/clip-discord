@@ -31,10 +31,10 @@ async function baseline(){
 
 function blocks(used){
   const n=cap(),el=$('blocks');$('ccap').textContent=n+' Mo';
-  if(el.children.length!==n)el.innerHTML='<i></i>'.repeat(n);
+  if(el.children.length!==n){el.innerHTML='<i></i>'.repeat(n);[...el.children].forEach((b,i)=>b.style.setProperty('--c',['var(--y)','var(--b)','var(--r)','var(--g)'][(i+(i>9?2:0))%4]))}
   [...el.children].forEach((b,i)=>b.style.setProperty('--f',Math.max(0,Math.min(1,used-i)).toFixed(2)));
 }
-function show(step){for(const s of ['edit','work','done'])$(s).hidden=s!==step;$('pick').hidden=!!step;now=step;preview();paint()}
+function show(step){for(const s of ['edit','work','done'])$(s).hidden=s!==step;$('pick').hidden=!!step;now=step;document.documentElement.dataset.step=step||'home';preview();paint()}
 function fail(t){$('err').textContent=t;$('err').hidden=!t}
 function read(a,b){$('big').textContent=a;$('small').textContent=b}
 
@@ -54,11 +54,12 @@ function refresh(){
   $('fromv').textContent=mmss(+from.value);$('tov').textContent=mmss(+to.value);
   tickPreview();
   const p=plan();blocks(0);
-  read(mo(file.size),'Durée gardée : '+mmss(p.dur)+(info.dur>LONG+.5?' ('+LONG+' s max)':''));
+  read(mo(file.size),Math.round(p.dur)+' s gardées'+(info.dur>LONG+.5?', '+LONG+' s max':''));
+  to.style.setProperty('--p',(+to.value/(+to.max||1)).toFixed(4));
   $('start').disabled=!p.ok;$('start').style.opacity=p.ok?1:.45;
   $('plan').textContent=!p.ok?'Ce passage est trop long pour '+cap()+' Mo. Raccourcis-le.'
     :p.asIs&&/mp4|quicktime/.test(file.type)?'Cette vidéo passe déjà sous '+cap()+' Mo : tu peux la poster telle quelle.'
-    :'Image '+p.word+' : '+p.side+'p, '+p.fps+' images/s.'+(p.side<720?' Raccourcis le clip pour une meilleure image.':'');
+    :'Image '+p.word+' : '+p.side+'p, '+p.fps+' images/s'+(p.side<720?'. Raccourcis le clip pour une meilleure image.':'');
 }
 
 async function open(f){
@@ -206,7 +207,7 @@ async function run(){
     blob=best.blob;if(outUrl)URL.revokeObjectURL(outUrl);outUrl=URL.createObjectURL(blob);
     jot('fini '+best.side+'p'+best.fps+' '+mo(blob.size)+' en '+Math.round((performance.now()-began)/1e3)+' s');
     vid.src=outUrl+'#t=0.01';show('done');blocks(blob.size/MO);
-    read(mo(blob.size),best.side+'p, '+best.fps+' i/s, en '+Math.max(1,Math.round((performance.now()-began)/1e3))+' s');$('ctitle').textContent='Prêt pour Discord';
+    read(mo(blob.size),'Prêt pour Discord, en '+best.side+'p. Fait en '+Math.max(1,Math.round((performance.now()-began)/1e3))+' s.');$('ctitle').textContent='Prêt pour Discord';
     $('dmsg').textContent=DONE;
     remember(blob,best.side+'p',p.dur);
     if(best.mute)fail("Le son de cette vidéo n'a pas pu être gardé sur cet appareil.");
@@ -218,7 +219,7 @@ async function run(){
 }
 
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-if(SOLO&&IOS){$('save').textContent='Envoyer ou enregistrer';$('dmsg').textContent='Dans le menu Apple, touche Discord pour envoyer le clip, ou « Enregistrer la vidéo » pour le mettre dans Photos.'}
+if(SOLO&&IOS)$('save').textContent='Envoyer ou enregistrer';
 const DONE=$('dmsg').textContent;
 async function save(){
   const d=new Date(),z=n=>String(n).padStart(2,'0');
@@ -340,7 +341,7 @@ if(SOLO){
 function paint(){
   if(flying&&flying.btn.closest?.('#hlist'))return;
   const box=$('hist');if(!box)return;
-  box.hidden=!SOLO||!(now===''||now==='done');if(box.hidden)return;
+  box.hidden=!SOLO||now!=='';if(box.hidden)return;
   $('htot').textContent=clips.length?clips.length+' sur '+KEEP+', '+mo(clips.reduce((n,c)=>n+c.size,0)):'';
   $('hnote').textContent=note||(clips.length?'':'Tes 10 derniers clips apparaîtront ici.');$('hnote').hidden=!$('hnote').textContent;
   $('hlist').replaceChildren(...clips.map(c=>{
@@ -384,14 +385,15 @@ function seek(t){
   wish=null;asked=performance.now();try{vid.currentTime=t}catch{}
 }
 const again=()=>{if(wish!=null){const t=wish;wish=null;seek(t)}};
-vid.addEventListener('seeked',()=>{again();tickPreview()});vid.addEventListener('loadedmetadata',again);
-const A=()=>+from.value,Z=()=>+to.value;
+vid.addEventListener('seeked',()=>{again();tickPreview()});vid.addEventListener('loadedmetadata',()=>{again();tickPreview()});
+// Après compression, le lecteur montre le clip fini en entier.
+const A=()=>now==='done'?0:+from.value,Z=()=>now==='done'?vid.duration||0:+to.value,shown=()=>now==='edit'||now==='done';
 function preview(){
-  const on=now==='edit';vid.controls=now==='done';$('pv').hidden=!on;
+  const on=shown();vid.controls=false;$('pv').hidden=!on;
   cancelAnimationFrame(raf);if(on)tickPreview();
 }
 function tickPreview(){
-  if(now!=='edit'||!info)return;
+  if(!shown()||!info)return;
   const len=Math.max(.1,Z()-A()),at=Math.max(0,Math.min(len,(wish??vid.currentTime)-A()));
   $('pvt').textContent=mmss(at+.05);$('pvd').textContent=mmss(len+.05);
   const b=$('pvseek');b.max=len.toFixed(2);if(!b.matches(':active'))b.value=at.toFixed(2);b.style.setProperty('--p',(at/len*100).toFixed(1)+'%');
@@ -399,7 +401,7 @@ function tickPreview(){
 }
 function roll(){
   cancelAnimationFrame(raf);
-  if(now==='edit'&&!vid.paused){
+  if(shown()&&!vid.paused){
     // Fin du passage choisi : on s'arrête et on revient à son début.
     if(vid.currentTime>=Z()-.04&&!vid.seeking){vid.pause();seek(A())}
     else if(vid.currentTime<A()-.3&&!vid.seeking)seek(A());
@@ -407,8 +409,8 @@ function roll(){
   }
   tickPreview();
 }
-vid.addEventListener('play',roll);vid.addEventListener('pause',tickPreview);vid.addEventListener('timeupdate',()=>{if(now==='edit'&&!vid.paused)roll()});
-vid.addEventListener('ended',()=>{if(now==='edit')seek(A())});
+vid.addEventListener('play',roll);vid.addEventListener('pause',tickPreview);vid.addEventListener('timeupdate',()=>{if(shown()&&!vid.paused)roll()});
+vid.addEventListener('ended',()=>{if(shown())seek(A())});
 $('pvplay').onclick=()=>{
   if(!vid.paused){vid.pause();return}
   const t=wish??vid.currentTime;if(t<A()-.1||t>=Z()-.3)seek(A());
