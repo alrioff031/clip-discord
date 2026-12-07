@@ -322,6 +322,20 @@ async function remember(b,res,dur){
   load();
 }
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+// Lecteur plein écran des clips gardés.
+async function watch(c,when){
+  const d=$('player'),v=$('pvid');vid.pause();$('ptitle').textContent=when;
+  if(!d.open)d.showModal();
+  const b=mem.get(c.id)||await getClip(c);if(!d.open)return;
+  if(v.dataset.url)URL.revokeObjectURL(v.dataset.url);
+  v.dataset.url=URL.createObjectURL(b);v.src=v.dataset.url;
+  v.play().catch(()=>{});
+}
+function unwatch(){const v=$('pvid');v.pause();v.removeAttribute('src');v.load();if(v.dataset.url){URL.revokeObjectURL(v.dataset.url);delete v.dataset.url}}
+if(SOLO){
+  $('player').onclose=unwatch;$('px').onclick=()=>$('player').close();
+  $('player').onclick=e=>{if(e.target===$('player')||e.target.id==='pbox')$('player').close()};
+}
 function paint(){
   if(flying&&flying.btn.closest?.('#hlist'))return;
   const box=$('hist');if(!box)return;
@@ -330,11 +344,15 @@ function paint(){
   $('hnote').textContent=note||(clips.length?'':'Tes 10 derniers clips apparaîtront ici.');$('hnote').hidden=!$('hnote').textContent;
   $('hlist').replaceChildren(...clips.map(c=>{
     const li=el('li'),d=new Date(c.id),name='clip-'+c.id+'.mp4';
-    const im=el('img');im.alt='';if(c.img)im.src=c.img;
+    const im=el('button','th'),pic=el('img');pic.alt='';if(c.img)pic.src=c.img;im.type='button';im.append(pic);
+    const when=d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    im.setAttribute('aria-label','Lire le clip du '+when);
     const tx1=el('div','ht');tx1.append(el('b','',d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})),el('span','',mmss(c.dur)+', '+c.res+', '+mo(c.size)));
     const acts=el('div','ha'),go=el('button','mini hotb',IOS?'Envoyer ou enregistrer':TOUCH?'Envoyer':'Télécharger'),del=el('button','mini','Supprimer');
     const say=t=>tx1.lastChild.textContent=t;
     const lost=()=>say('Ce clip est illisible, supprime-le.');
+    // Toucher l'image ou le texte lit le clip.
+    for(const z of[im,tx1]){z.onpointerdown=()=>{getClip(c).catch(()=>{})};z.onclick=()=>watch(c,when).catch(()=>{$('player').close();lost()})}
     go.onpointerdown=()=>{getClip(c).catch(()=>{})};
     go.onclick=async()=>{try{await send(mem.get(c.id)||await getClip(c),name,say)}catch{lost()}};
     if(IOS)go.style.flex='2 1 0';
@@ -365,7 +383,7 @@ blocks(0);paint();load();
 if(SOLO){$('direct').onclick=()=>publish(()=>blob,'clip-'+Date.now()+'.mp4',$('direct'),t=>$('dmsg').textContent=t);direct.start(setDirect)}
 // Mise à jour automatique : l'icône d'accueil garde sinon l'ancienne page en cache une dizaine de minutes.
 async function update(){
-  const idle=()=>now===''&&!flying&&!$('cfg').open;
+  const idle=()=>now===''&&!flying&&!$('cfg').open&&!$('player').open;
   if(!SOLO||!idle())return;
   try{
     const{v}=await(await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();

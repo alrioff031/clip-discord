@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-solo data-v="14"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr" data-solo data-v="15"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clip Discord</title>
 <meta name="description" content="Réduis tes clips de jeu à moins de 20 Mo, gratuitement, sur ton téléphone.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
@@ -102,6 +102,14 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 #hlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 #hlist li{background:var(--card);color:var(--on);border-radius:16px;padding:12px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px 12px;align-items:center}
 #hlist img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--win);display:block}
+.th{position:relative;width:96px;min-height:0;padding:0;border-radius:8px;overflow:hidden;background:var(--win)}.th img{display:block}
+.th::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:rgba(4,18,26,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M12 9.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E")}
+.ht{cursor:pointer}
+#player{width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:0;background:#04121a;color:#f1fbff}html:has(#player[open]){overflow:hidden}
+#pbox{min-height:100%;display:grid;grid-template-rows:auto 1fr;padding:max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom))}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px 10px;font-weight:700}
+#px{flex:none;width:48px;min-height:48px;padding:0;border-radius:50%;background:rgba(255,255,255,.16);color:inherit}#px svg{width:22px;height:22px}
+#pvid{width:100%;height:calc(100dvh - 90px);object-fit:contain;display:block;background:#04121a}
 .ht b,.ht span{display:block}.ht span{color:var(--dim);font-size:14px;line-height:1.35}
 .ha{grid-column:1/-1;display:flex;gap:8px}
 .mini{min-height:44px;padding:8px 6px;font-size:15px;border-radius:11px;background:var(--edge);color:var(--on)}.mini.hotb{background:var(--hot);color:var(--hotink)}
@@ -116,6 +124,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .cb label{font-weight:500}.cb input{font:16px/1.3 system-ui,sans-serif;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--card);background:light-dark(#fff,#071a23);color:light-dark(#08222f,#f1fbff)}
 .who{display:flex!important;align-items:center;gap:10px}.who img{width:48px;height:48px;border-radius:50%;flex:none}
 </style>
+<dialog id="player" aria-labelledby="ptitle"><div id="pbox"><div class="ph"><span id="ptitle"></span><button id="px" type="button" aria-label="Fermer la vidéo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><video id="pvid" playsinline controls></video></div></dialog>
 <dialog id="cfg" aria-labelledby="cfgh"><div class="ch"><div><h2 id="cfgh">Réglages Discord</h2><p>Envoi direct : <span id="cfgst"></span></p></div><button id="cfgx" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cb">
   <div id="setup"><label for="code" id="codelab">Colle l'adresse du webhook, ou le lien donné par un pote</label>
     <input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -127,4 +136,4 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <p class="msg" id="cfgmsg" role="status" hidden></p>
 </div></dialog>
 <section id="hist" hidden><div class="hh"><h2>Mes clips</h2><span id="htot"></span></div><p class="msg" id="hnote" style="margin-bottom:10px" hidden></p><ul id="hlist"></ul><p style="margin:18px 0 0;font-size:14px;text-align:center">Made by alrioff</p></section>
-</main><script type="module" src="app.js?v=14" onerror="document.getElementById('picktxt').textContent='Connexion trop faible. Recharge la page.'"></script></body></html>
+</main><script type="module" src="app.js?v=15" onerror="document.getElementById('picktxt').textContent='Connexion trop faible. Recharge la page.'"></script></body></html>
