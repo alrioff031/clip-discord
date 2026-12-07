@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr" data-solo data-v="15"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr" data-solo data-v="16"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clip Discord</title>
 <meta name="description" content="Réduis tes clips de jeu à moins de 20 Mo, gratuitement, sur ton téléphone.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="Clip Discord"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#58c7f5">
+<meta name="apple-mobile-web-app-title" content="Clip Discord"><meta name="referrer" content="no-referrer"><script>
+// Garde-fou : si l'appli ne démarre pas (page et code de versions différentes, réseau), elle se recharge seule.
+(function(){var n=0;try{n=+sessionStorage.getItem('boot')||0}catch(e){}
+function go(){try{sessionStorage.setItem('boot',n+1)}catch(e){}location.replace('./?t='+Date.now()+location.hash)}
+function ask(){if(window.__ok)return;var p=document.getElementById('picktxt');if(!p)return;p.textContent='Connexion lente. Touche ici pour réessayer';document.getElementById('pick').onclick=function(e){if(!window.__ok){e.preventDefault();go()}}}
+addEventListener('error',function(){if(!window.__ok)setTimeout(function(){if(!window.__ok){if(n<2)go();else ask()}},400)},true);
+setTimeout(ask,15000)})();
+</script>
+<meta name="theme-color" content="#58c7f5">
 <link rel="modulepreload" href="lib-IPAJPRU6.js">
 <style>
 /* VOICE everyday gaming tool, quick and friendly
@@ -136,4 +144,4 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <p class="msg" id="cfgmsg" role="status" hidden></p>
 </div></dialog>
 <section id="hist" hidden><div class="hh"><h2>Mes clips</h2><span id="htot"></span></div><p class="msg" id="hnote" style="margin-bottom:10px" hidden></p><ul id="hlist"></ul><p style="margin:18px 0 0;font-size:14px;text-align:center">Made by alrioff</p></section>
-</main><script type="module" src="app.js?v=15" onerror="document.getElementById('picktxt').textContent='Connexion trop faible. Recharge la page.'"></script></body></html>
+</main><script type="module" src="app-CPAYJZG4.js"></script></body></html>

@@ -389,7 +389,7 @@ async function update(){
     const{v}=await(await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();
     if(!(v>+document.documentElement.dataset.v)||sessionStorage.getItem('maj')==v)return;
     sessionStorage.setItem('maj',v);
-    await Promise.allSettled([fetch('./',{cache:'reload'}),fetch('app.js?v='+v,{cache:'reload'})]);
+    await Promise.allSettled([fetch('./',{cache:'reload'})]);
     if(idle())location.replace('./?v='+v);
   }catch{}
 }
@@ -400,3 +400,6 @@ $('picktxt').textContent='Choisir une vidéo';
 // Vidéo choisie avant la fin du chargement.
 if($('file').files[0])open($('file').files[0]);
 update();
+// Démarrage réussi : le garde-fou de la page se désarme.
+window.__ok=true;try{sessionStorage.removeItem('boot')}catch{}
+if(/[?&]t=/.test(location.search))fetch('./',{cache:'reload'}).catch(()=>{});

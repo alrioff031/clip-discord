@@ -71,7 +71,7 @@ Le code lisible est dans `src/`. Pour recompiler :
 
 ```
 npm i mediabunny@1.66.2 @mediabunny/aac-encoder@1.66.2 esbuild
-npx esbuild src/app.js --bundle --format=esm --splitting --minify --target=safari16.4 --outdir=. --allow-overwrite --external:worker_threads --entry-names=app --chunk-names=lib-[hash]
+npx esbuild src/app.js --bundle --format=esm --splitting --minify --target=safari16.4 --outdir=. --allow-overwrite --external:worker_threads --entry-names=app-[hash] --chunk-names=lib-[hash]
 ```
 
 Si tu héberges l'appli à une autre adresse, crée ta propre application sur le [portail développeur de Discord](https://discord.com/developers/applications), ajoute ton adresse dans **OAuth2 → Redirects** et remplace `CLIENT_ID` dans `src/direct.js`.
