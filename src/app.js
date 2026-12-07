@@ -86,13 +86,13 @@ async function open(f){
     vid.src=url;vid.hidden=false;
     for(const r of[from,to]){r.max=dur.toFixed(1)}
     const tooLong=dur>LONG+.5;
-    document.querySelector('[name=keep][value="0"]').parentElement.hidden=tooLong;
+    // Par défaut : les 50 premières secondes.
+    document.querySelector('[name=keep][value="0"]+span').textContent=tooLong?'Début, '+LONG+' s':'Tout';
     document.querySelector('[name=keep][value="50"]').parentElement.hidden=!tooLong;
     document.querySelector('[name=keep][value="30"]').parentElement.hidden=dur<=30.5;
     $('keep').parentElement.hidden=dur<=30.5;
-    to.value=dur.toFixed(1);from.value=tooLong?(dur-LONG).toFixed(1):0;
-    document.querySelector('[name=keep][value="'+(tooLong?LONG:0)+'"]').checked=true;
-    if(tooLong)seek(+from.value);
+    from.value=0;to.value=tooLong?LONG:dur.toFixed(1);
+    document.querySelector('[name=keep][value="0"]').checked=true;
     $('ctitle').textContent='Clip prêt';show('edit');refresh();
   }catch(e){
     console.error(e);reset();
@@ -378,7 +378,7 @@ const seek=t=>{try{vid.currentTime=t}catch{}};
 from.oninput=()=>{if(+from.value>+to.value-1)from.value=Math.max(0,+to.value-1);if(+to.value-+from.value>LONG)to.value=(+from.value+LONG).toFixed(1);seek(+from.value);custom()};
 to.oninput=()=>{if(+to.value<+from.value+1)to.value=+from.value+1;if(+to.value-+from.value>LONG)from.value=(+to.value-LONG).toFixed(1);seek(+to.value);custom()};
 function custom(){for(const r of document.querySelectorAll('[name=keep]'))r.checked=false;refresh()}
-for(const r of document.querySelectorAll('[name=keep]'))r.onchange=()=>{const n=+r.value;to.value=info.dur.toFixed(1);from.value=n?Math.max(0,info.dur-n).toFixed(1):0;seek(+from.value);refresh()};
+for(const r of document.querySelectorAll('[name=keep]'))r.onchange=()=>{const n=+r.value;to.value=n?info.dur.toFixed(1):Math.min(LONG,info.dur).toFixed(1);from.value=n?Math.max(0,info.dur-n).toFixed(1):0;seek(+from.value);refresh()};
 blocks(0);paint();load();
 if(SOLO){$('direct').onclick=()=>publish(()=>blob,'clip-'+Date.now()+'.mp4',$('direct'),t=>$('dmsg').textContent=t);direct.start(setDirect)}
 // Mise à jour automatique : l'icône d'accueil garde sinon l'ancienne page en cache une dizaine de minutes.
