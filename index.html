@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-solo data-v="17"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr" data-solo data-v="18"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clip Discord</title>
 <meta name="description" content="Réduis tes clips de jeu à moins de 20 Mo, gratuitement, sur ton téléphone.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
@@ -47,6 +47,11 @@ button,.btn{font:700 17px/1.2 system-ui,sans-serif;min-height:54px;padding:14px 
 .top{display:flex;justify-content:space-between;align-items:center;padding-right:30px;font-weight:700}
 .win{position:relative;background:var(--win);border-radius:12px;aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center}
 .win video{width:100%;height:100%;object-fit:contain;display:block}
+#pv{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto}
+#pvplay{min-height:0;padding:0;border-radius:0;background:transparent}#pvplay span{width:64px;height:64px;border-radius:50%;background:rgba(4,18,26,.72);display:grid;place-items:center;transition:opacity .25s}#pvplay svg{width:34px;height:34px;grid-area:1/1}
+#pv .ic2,#pv.on .ic1{display:none}#pv.on .ic2{display:block}#pv.on #pvplay span{opacity:0}#pv.on #pvplay:active span{opacity:1}
+.pvb{display:flex;align-items:center;gap:10px;padding:0 12px;background:rgba(4,18,26,.72);color:#f1fbff;font-size:14px;font-variant-numeric:tabular-nums}.pvb span{flex:none;min-width:32px}#pvd{text-align:right}
+#pvseek{height:38px}#pvseek::-webkit-slider-runnable-track{height:5px;background:linear-gradient(90deg,var(--hot) var(--p,0%),rgba(255,255,255,.35) var(--p,0%))}#pvseek::-webkit-slider-thumb{width:18px;height:18px;margin-top:-6.5px;border-width:0;background:#fff}
 .pick{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:18px;text-align:center;padding:12px}
 .pick svg{width:64px;height:64px}
 .pick input,.hid{position:absolute;opacity:0;width:1px;height:1px}
@@ -58,7 +63,9 @@ button,.btn{font:700 17px/1.2 system-ui,sans-serif;min-height:54px;padding:14px 
 </style>
 <section class="card" aria-label="Carte mémoire">
   <div class="top"><span id="ctitle">Carte Discord</span><span id="ccap">20 Mo</span></div>
-  <div class="win"><video id="vid" playsinline controls preload="auto" hidden></video>
+  <div class="win"><video id="vid" playsinline preload="auto" hidden></video>
+    <div id="pv" hidden><button id="pvplay" type="button" aria-label="Lire l'extrait"><span><svg class="ic1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="#fff"/></svg></span></button>
+      <div class="pvb"><span id="pvt">0:00</span><input type="range" id="pvseek" min="0" max="1" step="0.05" value="0" aria-label="Position dans l'extrait"><span id="pvd">0:00</span></div></div>
     <label class="pick" id="pick"><input type="file" id="file" accept="video/*,.mp4,.mov,.webm,.mkv"><span class="hid"></span>
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ff6a4d"/><path d="M32 18v28M18 32h28" stroke="#2a0a02" stroke-width="6" stroke-linecap="round"/></svg>
       <span id="picktxt">Chargement…</span></label></div>
@@ -144,4 +151,4 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <p class="msg" id="cfgmsg" role="status" hidden></p>
 </div></dialog>
 <section id="hist" hidden><div class="hh"><h2>Mes clips</h2><span id="htot"></span></div><p class="msg" id="hnote" style="margin-bottom:10px" hidden></p><ul id="hlist"></ul><p style="margin:18px 0 0;font-size:14px;text-align:center">Made by alrioff</p></section>
-</main><script type="module" src="app-HV6SSCIE.js"></script></body></html>
+</main><script type="module" src="app-2HCGK4XL.js"></script></body></html>

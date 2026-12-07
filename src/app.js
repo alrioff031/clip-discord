@@ -34,7 +34,7 @@ function blocks(used){
   if(el.children.length!==n)el.innerHTML='<i></i>'.repeat(n);
   [...el.children].forEach((b,i)=>b.style.setProperty('--f',Math.max(0,Math.min(1,used-i)).toFixed(2)));
 }
-function show(step){for(const s of ['edit','work','done'])$(s).hidden=s!==step;$('pick').hidden=!!step;now=step;paint()}
+function show(step){for(const s of ['edit','work','done'])$(s).hidden=s!==step;$('pick').hidden=!!step;now=step;preview();paint()}
 function fail(t){$('err').textContent=t;$('err').hidden=!t}
 function read(a,b){$('big').textContent=a;$('small').textContent=b}
 
@@ -52,6 +52,7 @@ function plan(){
 function refresh(){
   if(!info)return;
   $('fromv').textContent=mmss(+from.value);$('tov').textContent=mmss(+to.value);
+  tickPreview();
   const p=plan();blocks(0);
   read(mo(file.size),'Durée gardée : '+mmss(p.dur)+(info.dur>LONG+.5?' ('+LONG+' s max)':''));
   $('start').disabled=!p.ok;$('start').style.opacity=p.ok?1:.45;
@@ -83,7 +84,7 @@ async function open(f){
     input.dispose?.();
     file=f;
     if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);
-    vid.src=url;vid.hidden=false;
+    vid.src=url+'#t=0.01';vid.hidden=false;
     for(const r of[from,to]){r.max=dur.toFixed(1)}
     const tooLong=dur>LONG+.5;
     // Par défaut : les 50 premières secondes.
@@ -371,14 +372,53 @@ function reset(){
 }
 $('file').onchange=e=>open(e.target.files[0]);
 $('other1').onclick=$('other2').onclick=()=>{reset();$('file').click()};
-$('redo').onclick=()=>{vid.src=url;show('edit');$('ctitle').textContent='Clip prêt';fail('');refresh()};
+$('redo').onclick=()=>{vid.src=url+'#t='+Math.max(.01,+from.value);show('edit');$('ctitle').textContent='Clip prêt';fail('');refresh()};
 $('start').onclick=run;$('save').onclick=save;
 $('cancel').onclick=()=>{stop=true;conv?.cancel();ctl?.abort()};
-const seek=t=>{try{vid.currentTime=t}catch{}};
-from.oninput=()=>{if(+from.value>+to.value-1)from.value=Math.max(0,+to.value-1);if(+to.value-+from.value>LONG)to.value=(+from.value+LONG).toFixed(1);seek(+from.value);custom()};
-to.oninput=()=>{if(+to.value<+from.value+1)to.value=+from.value+1;if(+to.value-+from.value>LONG)from.value=(+to.value-LONG).toFixed(1);seek(+to.value);custom()};
+// Lecteur de l'extrait : il ne montre que le passage choisi avec les curseurs.
+let wish=null,asked=0,raf=0;
+function seek(t){
+  t=Math.max(.01,Math.min(t,(vid.duration||1e9)-.04));
+  // Pendant un glissement, on attend l'image précédente avant de demander la suivante.
+  if(vid.readyState<1||(vid.seeking&&performance.now()-asked<350)){wish=t;return}
+  wish=null;asked=performance.now();try{vid.currentTime=t}catch{}
+}
+const again=()=>{if(wish!=null){const t=wish;wish=null;seek(t)}};
+vid.addEventListener('seeked',()=>{again();tickPreview()});vid.addEventListener('loadedmetadata',again);
+const A=()=>+from.value,Z=()=>+to.value;
+function preview(){
+  const on=now==='edit';vid.controls=now==='done';$('pv').hidden=!on;
+  cancelAnimationFrame(raf);if(on)tickPreview();
+}
+function tickPreview(){
+  if(now!=='edit'||!info)return;
+  const len=Math.max(.1,Z()-A()),at=Math.max(0,Math.min(len,(wish??vid.currentTime)-A()));
+  $('pvt').textContent=mmss(at+.05);$('pvd').textContent=mmss(len+.05);
+  const b=$('pvseek');b.max=len.toFixed(2);if(!b.matches(':active'))b.value=at.toFixed(2);b.style.setProperty('--p',(at/len*100).toFixed(1)+'%');
+  $('pv').classList.toggle('on',!vid.paused);$('pvplay').setAttribute('aria-label',vid.paused?"Lire l'extrait":'Pause');
+}
+function roll(){
+  cancelAnimationFrame(raf);
+  if(now==='edit'&&!vid.paused){
+    // Fin du passage choisi : on s'arrête et on revient à son début.
+    if(vid.currentTime>=Z()-.04&&!vid.seeking){vid.pause();seek(A())}
+    else if(vid.currentTime<A()-.3&&!vid.seeking)seek(A());
+    raf=requestAnimationFrame(roll);
+  }
+  tickPreview();
+}
+vid.addEventListener('play',roll);vid.addEventListener('pause',tickPreview);vid.addEventListener('timeupdate',()=>{if(now==='edit'&&!vid.paused)roll()});
+vid.addEventListener('ended',()=>{if(now==='edit')seek(A())});
+$('pvplay').onclick=()=>{
+  if(!vid.paused){vid.pause();return}
+  const t=wish??vid.currentTime;if(t<A()-.1||t>=Z()-.3)seek(A());
+  vid.play().catch(()=>{});
+};
+$('pvseek').oninput=()=>{seek(A()+ +$('pvseek').value);tickPreview()};
+from.oninput=()=>{if(+from.value>+to.value-1)from.value=Math.max(0,+to.value-1);if(+to.value-+from.value>LONG)to.value=(+from.value+LONG).toFixed(1);vid.pause();seek(A());custom()};
+to.oninput=()=>{if(+to.value<+from.value+1)to.value=+from.value+1;if(+to.value-+from.value>LONG)from.value=(+to.value-LONG).toFixed(1);vid.pause();seek(Z()-.1);custom()};
 function custom(){for(const r of document.querySelectorAll('[name=keep]'))r.checked=false;refresh()}
-for(const r of document.querySelectorAll('[name=keep]'))r.onchange=()=>{const n=+r.value;to.value=n?info.dur.toFixed(1):Math.min(LONG,info.dur).toFixed(1);from.value=n?Math.max(0,info.dur-n).toFixed(1):0;seek(+from.value);refresh()};
+for(const r of document.querySelectorAll('[name=keep]'))r.onchange=()=>{const n=+r.value;to.value=n?info.dur.toFixed(1):Math.min(LONG,info.dur).toFixed(1);from.value=n?Math.max(0,info.dur-n).toFixed(1):0;vid.pause();seek(A());refresh()};
 blocks(0);paint();load();
 if(SOLO){$('direct').onclick=()=>publish(()=>blob,'clip-'+Date.now()+'.mp4',$('direct'),t=>$('dmsg').textContent=t);direct.start(setDirect)}
 // Mise à jour automatique : l'icône d'accueil garde sinon l'ancienne page en cache une dizaine de minutes.
