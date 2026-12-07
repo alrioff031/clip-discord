@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr" data-solo data-v="13"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clip Discord</title>
+<meta name="description" content="Réduis tes clips de jeu à moins de 20 Mo, gratuitement, sur ton téléphone.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Clip Discord"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#58c7f5">
+<link rel="modulepreload" href="lib-IPAJPRU6.js">
+<style>
+/* VOICE everyday gaming tool, quick and friendly
+   IDEA a console memory card: a small thing with a fixed number of blocks
+   PICTURE the card itself, its label window holding the clip and its blocks filling
+   COLOUR sky field, ink-blue card, coral action / TYPE Rubik
+   LAYOUT one column, phone first; card then one big button */
+:root{color-scheme:light dark;--bg:light-dark(#58c7f5,#0b3850);--ink:light-dark(#08222f,#e9f7ff);--card:#10303f;--edge:#1d4a5f;--win:#071a23;--on:#f1fbff;--dim:#a9ccdb;--hot:#ff6a4d;--hotink:#2a0a02}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+main{max-width:520px;margin:auto;padding:22px 16px 40px}
+h1{font-size:34px;line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 4px}
+.sub{margin:0 0 16px;max-width:34em}
+button,.btn{font:700 17px/1.2 system-ui,sans-serif;min-height:54px;padding:14px 18px;border:0;border-radius:14px;width:100%;display:grid;place-items:center;text-align:center;cursor:pointer}
+.go{background:var(--hot);color:var(--hotink)}.go:active{translate:0 2px}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;font-size:16px}
+:focus-visible,input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}.head h1{margin:0;font-size:clamp(27px,8vw,34px)}
+#cfgbtn{flex:none;width:auto;min-width:48px;min-height:48px;padding:0;border-radius:24px;background:var(--card);color:var(--on);display:flex;align-items:center;justify-content:center;gap:8px;position:relative;font-size:16px}
+#cfgbtn svg{width:24px;height:24px;flex:none}#cfgbtn img{width:48px;height:48px;border-radius:50%;display:block}
+#cfgbtn.todo{padding:0 16px 0 12px;background:var(--hot);color:var(--hotink)}
+#cfgbtn:not(.todo)::after{content:"";position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#3ddc84;border:3px solid var(--bg)}
+</style>
+<div class="head"><h1>Clip Discord</h1><button id="cfgbtn" type="button" aria-haspopup="dialog" aria-label="Réglages Discord" hidden><svg id="cfgico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><img id="cfgava" alt="" hidden><span id="cfglab" hidden>Configurer</span></button></div>
+<p class="sub">Ta vidéo est réduite sur ton téléphone, gratuitement. Elle ne part que si tu l'envoies.</p>
+<style>
+.card{background:var(--card);color:var(--on);border-radius:20px;padding:16px;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);display:grid;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-right:30px;font-weight:700}
+.win{position:relative;background:var(--win);border-radius:12px;aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center}
+.win video{width:100%;height:100%;object-fit:contain;display:block}
+.pick{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:18px;text-align:center;padding:12px}
+.pick svg{width:64px;height:64px}
+.pick input,.hid{position:absolute;opacity:0;width:1px;height:1px}
+.blocks{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.blocks i{height:18px;border-radius:4px;background:var(--edge);overflow:hidden;position:relative}
+.blocks i::after{content:"";position:absolute;inset:0;background:var(--hot);transform-origin:left;transform:scaleX(var(--f,0));transition:transform .2s}
+.read{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0}
+.read b{font-size:22px;line-height:1.2;white-space:nowrap}.read span{color:var(--dim);align-self:end}
+</style>
+<section class="card" aria-label="Carte mémoire">
+  <div class="top"><span id="ctitle">Carte Discord</span><span id="ccap">20 Mo</span></div>
+  <div class="win"><video id="vid" playsinline controls preload="auto" hidden></video>
+    <label class="pick" id="pick"><input type="file" id="file" accept="video/*,.mp4,.mov,.webm,.mkv"><span class="hid"></span>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ff6a4d"/><path d="M32 18v28M18 32h28" stroke="#2a0a02" stroke-width="6" stroke-linecap="round"/></svg>
+      <span id="picktxt">Chargement…</span></label></div>
+  <div><div class="blocks" id="blocks" aria-hidden="true"></div></div>
+  <p class="read" id="read"><b id="big">Vide</b><span id="small">1 bloc = 1 Mo</span></p>
+</section>
+<style>
+.step{display:grid;gap:14px;margin-top:16px}
+fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:700;padding:0;margin-bottom:6px;display:flex;justify-content:space-between;width:100%}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0}
+.seg span{display:grid;place-items:center;min-height:46px;border-radius:12px;background:color-mix(in srgb,var(--ink) 12%,transparent);font-weight:500;text-align:center;padding:4px 6px;line-height:1.2}
+.seg input:checked+span{background:var(--card);color:var(--on);font-weight:700}
+input[type=range]{width:100%;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--card)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--hot);border:4px solid #fff}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--card)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--hot);border:4px solid #fff}
+.lab output{font-variant-numeric:tabular-nums}
+.msg{margin:0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+</style>
+<section class="step" id="edit" hidden>
+  <fieldset><legend>Garder</legend><div class="seg" id="keep">
+    <label><input type="radio" name="keep" value="0" checked><span>Tout</span></label>
+    <label><input type="radio" name="keep" value="50"><span>Fin, 50 s</span></label>
+    <label><input type="radio" name="keep" value="30"><span>Fin, 30 s</span></label></div></fieldset>
+  <div><label class="lab" for="from">Début <output id="fromv">0:00</output></label><input type="range" id="from" min="0" step="0.1" value="0">
+  <label class="lab" for="to">Fin <output id="tov">0:00</output></label><input type="range" id="to" min="0" step="0.1" value="0"></div>
+  <p class="msg" id="plan"></p>
+  <button class="go" id="start">Compresser</button>
+  <button class="ghost" id="other1">Choisir une autre vidéo</button>
+</section>
+<section class="step" id="work" hidden>
+  <p class="msg" id="wmsg" role="status">Compression en cours. Si tu sors un instant, elle reprend à ton retour. Ne ferme pas l'appli.</p>
+  <button class="ghost" id="cancel">Annuler</button>
+</section>
+<section class="step" id="done" hidden>
+  <button class="go" id="direct" hidden>Publier</button>
+  <button class="go" id="save">Envoyer vers Discord</button>
+  <p class="msg" id="dmsg" role="status">Dans le menu qui s'ouvre, touche l'icône Discord puis choisis ton canal. La vidéo ne s'enregistre pas dans ton téléphone.</p>
+  <button class="ghost" id="get" hidden>Enregistrer dans mon téléphone</button>
+  <button class="ghost" id="redo">Changer les réglages</button>
+  <button class="ghost" id="other2">Nouvelle vidéo</button>
+</section>
+<p class="msg" id="err" role="alert" style="margin-top:16px" hidden></p>
+<style>
+#hist{margin-top:28px}#hist h2{font-size:22px;line-height:1.1;margin:0;font-weight:800}
+.hh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+#hlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#hlist li{background:var(--card);color:var(--on);border-radius:16px;padding:12px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px 12px;align-items:center}
+#hlist img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--win);display:block}
+.ht b,.ht span{display:block}.ht span{color:var(--dim);font-size:14px;line-height:1.35}
+.ha{grid-column:1/-1;display:flex;gap:8px}
+.mini{min-height:44px;padding:8px 6px;font-size:15px;border-radius:11px;background:var(--edge);color:var(--on)}.mini.hotb{background:var(--hot);color:var(--hotink)}
+</style>
+<style>
+#cfg{width:calc(100% - 24px);max-width:496px;margin:max(12px,env(safe-area-inset-top)) auto auto;max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:20px;padding:0 16px;background:var(--bg);color:var(--ink);overscroll-behavior:contain}
+#cfg::backdrop{background:rgba(2,16,24,.72)}html:has(#cfg[open]){overflow:hidden}
+.ch{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.ch h2{font-size:22px;line-height:1.1;margin:0;font-weight:800}.ch p{margin:2px 0 0;font-size:15px}
+#cfgx{flex:none;width:48px;min-height:48px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 14%,transparent);color:inherit}#cfgx svg{width:22px;height:22px}
+.cb{display:grid;gap:14px;padding:4px 0 18px}.cb>div,#pcode{display:grid;gap:10px}.cb p{margin:0}
+.cb label{font-weight:500}.cb input{font:16px/1.3 system-ui,sans-serif;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--card);background:light-dark(#fff,#071a23);color:light-dark(#08222f,#f1fbff)}
+.gd details{background:color-mix(in srgb,var(--ink) 12%,transparent);border-radius:12px;padding:0 14px}
+.gd summary{min-height:48px;padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;cursor:pointer;list-style:none}.gd summary::-webkit-details-marker{display:none}
+.gd summary::after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 4px 0 0}.gd [open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.gd ol{margin:0 0 12px;padding-left:22px;display:grid;gap:8px}.cb .gd p{margin:0 0 12px}
+.who{display:flex!important;align-items:center;gap:10px}.who img{width:48px;height:48px;border-radius:50%;flex:none}
+</style>
+<dialog id="cfg" aria-labelledby="cfgh"><div class="ch"><div><h2 id="cfgh">Réglages Discord</h2><p>Envoi direct : <span id="cfgst"></span></p></div><button id="cfgx" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cb">
+  <div class="gd"><details><summary>On m'a donné un lien</summary><ol>
+    <li><b>Sur iPhone</b>, ajoute d'abord l'appli à l'écran d'accueil : dans Safari, Partager, puis Sur l'écran d'accueil. Ensuite, ouvre l'icône.</li>
+    <li>Colle le lien dans la case ci-dessous et touche Activer.</li>
+    <li>Touche Se connecter avec Discord pour avoir ta photo et ton pseudo.</li></ol>
+    <p>C'est à faire une seule fois. Sur Android ou ordinateur, ouvrir le lien suffit à l'activer.</p></details>
+  <details><summary>C'est pour mon serveur</summary><p>Il faut être propriétaire du serveur, ou avoir le droit « Gérer les webhooks ».</p><ol>
+    <li><b>Sur un ordinateur</b>, ouvre Discord, passe la souris sur le salon où iront les vidéos et clique sur la roue crantée.</li>
+    <li>Va dans Intégrations, Webhooks, puis Nouveau webhook.</li>
+    <li>Donne-lui un nom sans le mot « discord », par exemple Clips.</li>
+    <li>Clique sur Copier l'URL du webhook et envoie-la-toi en privé.</li>
+    <li><b>Sur ton téléphone</b>, colle cette adresse ci-dessous et touche Activer.</li>
+    <li>Touche Se connecter avec Discord.</li>
+    <li>Pour inviter tes potes, touche Copier le lien pour mes potes et envoie-le-leur en privé.</li></ol>
+    <p><b>Garde cette adresse secrète :</b> celui qui l'a peut poster dans ton salon. Si elle fuite, supprime le webhook dans Discord et crées-en un autre.</p></details></div>
+  <div id="setup"><label for="code" id="codelab">Colle l'adresse du webhook, ou le lien donné par un pote</label>
+    <input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div><label for="nick">Pseudo affiché dans le canal</label><div class="who"><img id="ava" alt="Ta photo Discord" hidden><input id="nick" type="text" maxlength="80" autocomplete="nickname"></div>
+    <button class="ghost" id="login" hidden>Se connecter avec Discord</button></div>
+  <button class="go" id="codeok">Activer</button>
+  <div id="pcode" hidden><p>Tu utilises l'icône de l'écran d'accueil ? Copie ce code et colle-le dedans.</p><button class="go" id="pcopy">Copier mon code</button></div>
+  <div id="ready" hidden><button class="ghost" id="invite">Copier le lien pour mes potes</button><button class="ghost" id="off">Désactiver l'envoi direct</button></div>
+  <p class="msg" id="cfgmsg" role="status" hidden></p>
+</div></dialog>
+<section id="hist" hidden><div class="hh"><h2>Mes clips</h2><span id="htot"></span></div><p class="msg" id="hnote" style="margin-bottom:10px" hidden></p><ul id="hlist"></ul><p style="margin:18px 0 0;font-size:14px;text-align:center">Version 13<br>Appli indépendante, non affiliée à Discord</p></section>
+</main><script type="module" src="app.js?v=13" onerror="document.getElementById('picktxt').textContent='Connexion trop faible. Recharge la page.'"></script></body></html>
