@@ -31,12 +31,12 @@ async function baseline(){
 
 function blocks(used){
   const n=cap(),el=$('blocks');$('ccap').textContent=n+' Mo';
-  if(el.children.length!==n){el.innerHTML='<i></i>'.repeat(n);[...el.children].forEach((b,i)=>b.style.setProperty('--c',['var(--y)','var(--b)','var(--r)','var(--g)'][(i+(i>9?2:0))%4]))}
+  if(el.children.length!==n){el.innerHTML='<i></i>'.repeat(n);[...el.children].forEach((b,i)=>b.style.setProperty('--c',i>15?'var(--mn)':'var(--bl)'))}
   [...el.children].forEach((b,i)=>b.style.setProperty('--f',Math.max(0,Math.min(1,used-i)).toFixed(2)));
 }
 function show(step){for(const s of ['edit','work','done'])$(s).hidden=s!==step;$('pick').hidden=!!step;now=step;document.documentElement.dataset.step=step||'home';preview();paint()}
 function fail(t){$('err').textContent=t;$('err').hidden=!t}
-function read(a,b){$('big').textContent=a;$('small').textContent=b}
+function read(a,b){delete $('big').dataset.u;$('big').textContent=a;$('small').textContent=b}
 
 // [petit côté, images/s, débit vidéo minimal, mot]
 const LADDER=[[1080,60,6.5e6,'très nette'],[1080,30,2e6,'très nette'],[720,60,3.2e6,'nette'],[720,30,1.2e6,'nette'],[540,30,9e5,'correcte'],[480,30,5.5e5,'moyenne'],[360,30,0,'faible']];
@@ -207,7 +207,9 @@ async function run(){
     blob=best.blob;if(outUrl)URL.revokeObjectURL(outUrl);outUrl=URL.createObjectURL(blob);
     jot('fini '+best.side+'p'+best.fps+' '+mo(blob.size)+' en '+Math.round((performance.now()-began)/1e3)+' s');
     vid.src=outUrl+'#t=0.01';show('done');blocks(blob.size/MO);
-    read(mo(blob.size),'Prêt pour Discord, en '+best.side+'p. Fait en '+Math.max(1,Math.round((performance.now()-began)/1e3))+' s.');$('ctitle').textContent='Prêt pour Discord';
+    read((blob.size/MO).toLocaleString('fr-FR',{maximumFractionDigits:1}),'Prêt pour Discord, en '+best.side+'p. Fait en '+Math.max(1,Math.round((performance.now()-began)/1e3))+'\u00a0s.');$('ctitle').textContent='Prêt pour Discord';
+    // La vraie limite est de 20 Mio, soit 20,9 millions d'octets.
+    $('big').dataset.u=blob.size>20*MO?' / 20,9 Mo':' / 20 Mo';
     $('dmsg').textContent=DONE;
     remember(blob,best.side+'p',p.dur);
     if(best.mute)fail("Le son de cette vidéo n'a pas pu être gardé sur cet appareil.");
@@ -369,7 +371,7 @@ let dlReady=null;window.claude?.use?.('downloads').then(d=>dlReady=d).catch(()=>
 
 function reset(){
   file=info=blob=null;vid.pause();vid.removeAttribute('src');vid.load();vid.hidden=true;$('file').value='';
-  show('');read('Vide','1 bloc = 1 Mo');$('ctitle').textContent='Carte Discord';blocks(0);fail('');
+  show('');read('0 / 20 Mo','Prêt à charger');$('ctitle').textContent='Carte Discord';blocks(0);fail('');
 }
 $('file').onchange=e=>open(e.target.files[0]);
 $('other1').onclick=$('other2').onclick=()=>{reset();$('file').click()};
