@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-solo data-v="19"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr" data-solo data-v="20"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clip Discord</title>
 <meta name="description" content="Réduis tes clips de jeu à moins de 20 Mo, gratuitement, sur ton téléphone.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
@@ -18,10 +18,10 @@ setTimeout(ask,15000)})();
 @font-face{font-family:"DM Sans";src:url(dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 :root{color-scheme:light;--vio:#4B2A9E;--bg:#F7F4FC;--ink:#2B1A55;--mute:#5A4F75;--card:#FDFCFF;--line:#E4DDF3;--go:#4B2A9E;--goink:#FDFCFF;--soft:#EDE7F9;--chip:#E4DDF3;--thumb:#4B2A9E;--link:#4B2A9E;--new:#ECE9B1;--pane:#F7F4FC;--white:#FDFCFF;--dark:#2B1A55;--lav:#DCD3F5;--cell:#6544B8;--y:#ECE9B1;--b:#9DBFDF;--r:#D79BB8;--g:#BCD08E}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#180E33;--ink:#FDFCFF;--mute:#C9BDE8;--card:#2A1B52;--line:#3D2A73;--go:#ECE9B1;--goink:#2B1A55;--soft:#3D2A73;--chip:#3D2A73;--thumb:#8457E0;--link:#DCD3F5;--new:#D79BB8;--pane:#241646}}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--vio)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body{margin:0;background:var(--vio);color:var(--ink);font:16px/1.4 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
 button{font:800 16px/1.2 "DM Sans",system-ui,sans-serif;width:100%;min-height:54px;padding:8px 14px;border:0;border-radius:20px;display:grid;place-items:center;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:active{opacity:.85}
 .go{min-height:60px;background:var(--go);color:var(--goink);font-size:20px;font-weight:900}
@@ -59,8 +59,10 @@ h1{margin:0;font-size:clamp(29px,9.23vw,36px);line-height:1;font-weight:900;lett
 /* États */
 [data-step=edit] .hero{padding-bottom:22px}[data-step=edit] .in{gap:16px}[data-step=edit] .blocks{display:none}[data-step=edit] .read b{font-size:28px;letter-spacing:-.02em}
 [data-step=edit] .win,[data-step=work] .win{height:auto;aspect-ratio:350/197;background:var(--dark)}
-[data-step=done] .win{height:min(286px,36vh);background:var(--dark)}
-[data-step=work] body,[data-step=done] body{background:var(--vio)}
+[data-step=done] .win{flex:1 1 180px;height:auto;min-height:170px;max-height:286px;background:var(--dark)}
+[data-step=done] .win video{position:absolute;inset:0}
+[data-step=done] main{height:100vh;height:100dvh;min-height:690px}[data-step=done] .hero{display:flex;flex-direction:column;min-height:0}[data-step=done] .in{flex:1;width:100%;min-height:0}
+[data-step=work] main,[data-step=done] main{background:var(--vio)}
 [data-step=work] .hero,[data-step=done] .hero{flex:1;border-radius:0}
 [data-step=work] .in,[data-step=done] .in{gap:20px}
 [data-step=work] .read,[data-step=done] .read{order:1;flex-direction:column;align-items:flex-start;gap:6px}
@@ -68,8 +70,8 @@ h1{margin:0;font-size:clamp(29px,9.23vw,36px);line-height:1;font-weight:900;lett
 [data-step=work] .read b,[data-step=done] .read b{font-size:clamp(58px,19.5vw,76px);line-height:.95;letter-spacing:-.04em}
 [data-step=work] .read span,[data-step=done] .read span{font-size:17px}
 /* Bas */
-.step{width:100%;max-width:520px;margin:0 auto;padding:18px 20px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
-.sheet{max-width:none;padding:24px max(20px,calc(50% - 240px)) max(28px,env(safe-area-inset-bottom));background:var(--bg);border-radius:32px 32px 0 0}
+.step{width:100%;max-width:520px;margin:0 auto;padding:18px 20px max(34px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.sheet{max-width:none;padding:24px max(20px,calc(50% - 240px)) max(36px,env(safe-area-inset-bottom));background:var(--bg);border-radius:32px 32px 0 0}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.duo button{min-height:50px;padding:6px 8px;border-radius:18px;font-size:16px;color:var(--dark)}#redo{background:var(--b)}#other2{background:var(--new)}
 #direct{min-height:64px;font-size:22px}
 fieldset{border:0;margin:0;padding:0}
@@ -89,7 +91,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 #plan{background:var(--g);color:var(--dark);line-height:1.3;font-weight:700}
 #err{order:0;width:calc(100% - 40px);max-width:480px;margin:14px auto 0;background:var(--y);color:var(--dark);font-weight:700}[data-step=work] #err,[data-step=done] #err{margin:0 auto 18px}
 /* Mes clips */
-#hist{width:100%;max-width:520px;margin:0 auto;padding:20px 20px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;flex:1}
+#hist{width:100%;max-width:520px;margin:0 auto;padding:20px 20px max(38px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;flex:1}
 .hh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#hist h2{margin:0;font-size:26px;line-height:1.1;font-weight:900;letter-spacing:-.023em}#htot{font-size:15px;color:var(--mute)}
 #hlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}#hlist:empty{display:none}
 #hlist li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
