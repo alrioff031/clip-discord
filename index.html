@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-solo data-v="13"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr" data-solo data-v="14"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clip Discord</title>
 <meta name="description" content="Réduis tes clips de jeu à moins de 20 Mo, gratuitement, sur ton téléphone.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
@@ -114,27 +114,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 #cfgx{flex:none;width:48px;min-height:48px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 14%,transparent);color:inherit}#cfgx svg{width:22px;height:22px}
 .cb{display:grid;gap:14px;padding:4px 0 18px}.cb>div,#pcode{display:grid;gap:10px}.cb p{margin:0}
 .cb label{font-weight:500}.cb input{font:16px/1.3 system-ui,sans-serif;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--card);background:light-dark(#fff,#071a23);color:light-dark(#08222f,#f1fbff)}
-.gd details{background:color-mix(in srgb,var(--ink) 12%,transparent);border-radius:12px;padding:0 14px}
-.gd summary{min-height:48px;padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;cursor:pointer;list-style:none}.gd summary::-webkit-details-marker{display:none}
-.gd summary::after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 4px 0 0}.gd [open] summary::after{transform:rotate(-135deg);margin-top:4px}
-.gd ol{margin:0 0 12px;padding-left:22px;display:grid;gap:8px}.cb .gd p{margin:0 0 12px}
 .who{display:flex!important;align-items:center;gap:10px}.who img{width:48px;height:48px;border-radius:50%;flex:none}
 </style>
 <dialog id="cfg" aria-labelledby="cfgh"><div class="ch"><div><h2 id="cfgh">Réglages Discord</h2><p>Envoi direct : <span id="cfgst"></span></p></div><button id="cfgx" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cb">
-  <div class="gd"><details><summary>On m'a donné un lien</summary><ol>
-    <li><b>Sur iPhone</b>, ajoute d'abord l'appli à l'écran d'accueil : dans Safari, Partager, puis Sur l'écran d'accueil. Ensuite, ouvre l'icône.</li>
-    <li>Colle le lien dans la case ci-dessous et touche Activer.</li>
-    <li>Touche Se connecter avec Discord pour avoir ta photo et ton pseudo.</li></ol>
-    <p>C'est à faire une seule fois. Sur Android ou ordinateur, ouvrir le lien suffit à l'activer.</p></details>
-  <details><summary>C'est pour mon serveur</summary><p>Il faut être propriétaire du serveur, ou avoir le droit « Gérer les webhooks ».</p><ol>
-    <li><b>Sur un ordinateur</b>, ouvre Discord, passe la souris sur le salon où iront les vidéos et clique sur la roue crantée.</li>
-    <li>Va dans Intégrations, Webhooks, puis Nouveau webhook.</li>
-    <li>Donne-lui un nom sans le mot « discord », par exemple Clips.</li>
-    <li>Clique sur Copier l'URL du webhook et envoie-la-toi en privé.</li>
-    <li><b>Sur ton téléphone</b>, colle cette adresse ci-dessous et touche Activer.</li>
-    <li>Touche Se connecter avec Discord.</li>
-    <li>Pour inviter tes potes, touche Copier le lien pour mes potes et envoie-le-leur en privé.</li></ol>
-    <p><b>Garde cette adresse secrète :</b> celui qui l'a peut poster dans ton salon. Si elle fuite, supprime le webhook dans Discord et crées-en un autre.</p></details></div>
   <div id="setup"><label for="code" id="codelab">Colle l'adresse du webhook, ou le lien donné par un pote</label>
     <input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
   <div><label for="nick">Pseudo affiché dans le canal</label><div class="who"><img id="ava" alt="Ta photo Discord" hidden><input id="nick" type="text" maxlength="80" autocomplete="nickname"></div>
@@ -144,5 +126,5 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <div id="ready" hidden><button class="ghost" id="invite">Copier le lien pour mes potes</button><button class="ghost" id="off">Désactiver l'envoi direct</button></div>
   <p class="msg" id="cfgmsg" role="status" hidden></p>
 </div></dialog>
-<section id="hist" hidden><div class="hh"><h2>Mes clips</h2><span id="htot"></span></div><p class="msg" id="hnote" style="margin-bottom:10px" hidden></p><ul id="hlist"></ul><p style="margin:18px 0 0;font-size:14px;text-align:center">Version 13<br>Appli indépendante, non affiliée à Discord</p></section>
-</main><script type="module" src="app.js?v=13" onerror="document.getElementById('picktxt').textContent='Connexion trop faible. Recharge la page.'"></script></body></html>
+<section id="hist" hidden><div class="hh"><h2>Mes clips</h2><span id="htot"></span></div><p class="msg" id="hnote" style="margin-bottom:10px" hidden></p><ul id="hlist"></ul><p style="margin:18px 0 0;font-size:14px;text-align:center">Made by alrioff</p></section>
+</main><script type="module" src="app.js?v=14" onerror="document.getElementById('picktxt').textContent='Connexion trop faible. Recharge la page.'"></script></body></html>
