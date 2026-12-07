@@ -1,5 +1,7 @@
 # Clip Discord
 
+[![Clip Discord : tes clips de jeu sous 20 Mo, en 1080p, gratuit, sans Nitro](captures/apercu.png)](https://alrioff031.github.io/clip-discord/)
+
 Réduis tes clips de jeu à moins de 20 Mo et publie-les dans un salon Discord en 1080p, gratuitement et sans Nitro.
 
 **➡️ [Ouvrir l'appli](https://alrioff031.github.io/clip-discord/)**
@@ -22,6 +24,10 @@ Sans Nitro, Discord limite les fichiers à 20 Mo, et son appli mobile réduit en
 1. Ouvre [l'appli](https://alrioff031.github.io/clip-discord/) et choisis ta vidéo.
 2. Choisis le passage à garder et touche **Compresser**.
 3. Touche **Publier**, ou partage la vidéo autrement.
+
+| Accueil | Passage à garder | Compression | Prêt à publier |
+|:-:|:-:|:-:|:-:|
+| <img src="captures/1-accueil.png" width="200" alt="Écran d'accueil avec la jauge vide et la liste des clips"> | <img src="captures/2-passage.png" width="200" alt="Choix du début et de la fin du passage à garder"> | <img src="captures/3-compression.png" width="200" alt="Compression en cours, à 42 %"> | <img src="captures/4-publier.png" width="200" alt="Clip de 19 Mo prêt, avec le bouton Publier"> |
 
 Sur iPhone, ajoute l'appli à l'écran d'accueil : dans Safari, **Partager → Sur l'écran d'accueil**.
 
@@ -76,7 +82,7 @@ npx esbuild src/app.js --bundle --format=esm --splitting --minify --target=safar
 
 Si tu héberges l'appli à une autre adresse, crée ta propre application sur le [portail développeur de Discord](https://discord.com/developers/applications), ajoute ton adresse dans **OAuth2 → Redirects** et remplace `CLIENT_ID` dans `src/direct.js`.
 
-Bibliothèques : [Mediabunny](https://github.com/Vanilagy/mediabunny) (MPL-2.0) et son encodeur AAC, basé sur FFmpeg.
+Bibliothèques : [Mediabunny](https://github.com/Vanilagy/mediabunny) (MPL-2.0) et son encodeur AAC, basé sur FFmpeg. Police : [Saira](https://github.com/Omnibus-Type/Saira) (OFL 1.1).
 
 ---
 
