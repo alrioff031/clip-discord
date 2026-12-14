@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-solo data-v="21"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr" data-solo data-v="22"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clip Discord</title>
 <meta name="description" content="Réduis tes clips de jeu à moins de 20 Mo, gratuitement, sur ton téléphone.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Clip Discord"><meta property="og:url" content="https://alrioff031.github.io/clip-discord/"><meta property="og:title" content="Clip Discord"><meta property="og:description" content="Réduis tes clips de jeu à moins de 20 Mo et publie-les en 1080p, gratuitement et sans Nitro."><meta property="og:image" content="https://alrioff031.github.io/clip-discord/captures/apercu.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="L'appli Clip Discord avec un clip prêt à publier"><meta name="twitter:card" content="summary_large_image">
@@ -71,6 +71,8 @@ h1{margin:0;font-size:clamp(31px,9.74vw,38px);line-height:1;font-weight:800;font
 /* Bas */
 .step{width:100%;max-width:520px;margin:0 auto;padding:16px 20px max(34px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.duo button{padding:6px 10px}
+.note{display:grid;gap:6px}.note span{font-size:15px;color:var(--pl)}
+#note{font:500 17px/1.35 Saira,system-ui,sans-serif;width:100%;min-height:52px;max-height:150px;padding:12px 14px;border:2px solid #3A3F7A;border-radius:0;background:var(--pn);color:var(--w);resize:none;display:block}#note::placeholder{color:#8E94D6}#note:focus{outline:0;border-color:var(--bl)}
 #direct{--cut:18px;min-height:70px;font-size:28px}#done #save.ghost{min-height:56px;font-size:20px;background:var(--bl)}
 fieldset{border:0;margin:0;padding:0}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
@@ -143,6 +145,7 @@ html:has(dialog[open]){overflow:hidden}
   <button class="ghost" id="cancel">Annuler</button>
 </section>
 <section class="step" id="done" hidden>
+  <label class="note" id="notebox" hidden><span>Message avec la vidéo (facultatif)</span><textarea id="note" rows="1" maxlength="2000" enterkeyhint="done" placeholder="Écris ton message ici"></textarea></label>
   <button class="go" id="direct" hidden>Publier</button>
   <p class="msg" id="dmsg" role="status"></p>
   <button class="go" id="save">Envoyer vers Discord</button>
@@ -161,4 +164,4 @@ html:has(dialog[open]){overflow:hidden}
   <p class="msg" id="cfgmsg" role="status" hidden></p>
 </div></dialog>
 <section id="hist" hidden><div class="hh"><h2>Mes clips</h2><span id="htot"></span></div><p class="msg" id="hnote" hidden></p><ul id="hlist"></ul><p class="by">Made by alrioff</p></section>
-</main><script type="module" src="app-YS5JD3IO.js"></script></body></html>
+</main><script type="module" src="app-QABWWU6K.js"></script></body></html>

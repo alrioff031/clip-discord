@@ -25,9 +25,10 @@ export const isOn=()=>!!cfg.w;
 
 // Discord refuse les noms qui contiennent « discord » ou « clyde ».
 const nick=()=>cfg.n&&!/discord|clyde/i.test(cfg.n)?cfg.n:cfg.n?'Joueur':undefined;
-export function post(blob,name,progress,signal){
+export function post(blob,name,progress,signal,text=''){
+  text=text.trim().slice(0,2000); // message envoyé avec la vidéo, 2 000 caractères au plus chez Discord
   const form=()=>{const f=new FormData();
-    f.append('payload_json',JSON.stringify({username:nick(),avatar_url:cfg.a,allowed_mentions:{parse:[]},attachments:[{id:0,filename:name}]}));
+    f.append('payload_json',JSON.stringify({...(text?{content:text}:{}),username:nick(),avatar_url:cfg.a,allowed_mentions:{parse:[]},attachments:[{id:0,filename:name}]}));
     f.append('files[0]',blob,name);return f};
   const target=API+'/webhooks/'+cfg.w;
   return new Promise((ok,no)=>{

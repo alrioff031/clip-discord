@@ -249,18 +249,19 @@ async function send(b,name,say){
 }
 // Publication directe dans le canal, avec progression ; retoucher le bouton annule.
 let flying=null;
-async function publish(get,name,btn,say){
+async function publish(get,name,btn,say,note){
   if(flying){if(flying.btn===btn)flying.ctl.abort();return}
   const label=btn.textContent,ctl=new AbortController();flying={btn,ctl};let lock=null;
   try{
     btn.textContent='Envoi…';say("Envoi en cours. Garde l'appli ouverte. Touche encore le bouton pour annuler.");
     try{lock=await navigator.wakeLock?.request('screen')}catch{}
-    const r=await direct.post(await get(),name,x=>{btn.textContent='Envoi '+Math.round(x*100)+' %'},ctl.signal);
+    const r=await direct.post(await get(),name,x=>{btn.textContent='Envoi '+Math.round(x*100)+' %'},ctl.signal,note?.value);
     say(r==='sure'?'Publié dans le canal.':'Envoyé. Vérifie dans le canal.');
+    if(note){note.value='';fit()}
   }catch(e){say(e.message||'Envoi impossible.')}
   finally{btn.textContent=label;flying=null;try{lock?.release()}catch{}}
 }
-function setDirect(){const on=direct.isOn();$('direct').hidden=!on;$('save').className=on?'ghost':'go';paint()}
+function setDirect(){const on=direct.isOn();$('direct').hidden=!on;$('notebox').hidden=!on;$('save').className=on?'ghost':'go';paint()}
 function download(b,name){const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
 if(SOLO){
   if(TOUCH&&!IOS){$('get').hidden=false;$('get').onclick=()=>download(blob,'clip-'+Date.now()+'.mp4')}
@@ -370,6 +371,7 @@ function paint(){
 let dlReady=null;window.claude?.use?.('downloads').then(d=>dlReady=d).catch(()=>{});
 
 function reset(){
+  $('note').value='';fit();
   file=info=blob=null;vid.pause();vid.removeAttribute('src');vid.load();vid.hidden=true;$('file').value='';
   show('');read('0 / 20 Mo','Prêt à charger');$('ctitle').textContent='Carte Discord';blocks(0);fail('');
 }
@@ -424,7 +426,10 @@ to.oninput=()=>{if(+to.value<+from.value+1)to.value=+from.value+1;if(+to.value-+
 function custom(){for(const r of document.querySelectorAll('[name=keep]'))r.checked=false;refresh()}
 for(const r of document.querySelectorAll('[name=keep]'))r.onchange=()=>{const n=+r.value;to.value=n?info.dur.toFixed(1):Math.min(LONG,info.dur).toFixed(1);from.value=n?Math.max(0,info.dur-n).toFixed(1):0;vid.pause();seek(A());refresh()};
 blocks(0);paint();load();
-if(SOLO){$('direct').onclick=()=>publish(()=>blob,'clip-'+Date.now()+'.mp4',$('direct'),t=>$('dmsg').textContent=t);direct.start(setDirect)}
+// Case de message : elle grandit avec le texte.
+function fit(){const n=$('note');n.style.height='';n.style.height=Math.min(n.scrollHeight+4,150)+'px'}
+$('note').oninput=fit;
+if(SOLO){$('direct').onclick=()=>publish(()=>blob,'clip-'+Date.now()+'.mp4',$('direct'),t=>$('dmsg').textContent=t,$('note'));direct.start(setDirect)}
 // Mise à jour automatique : l'icône d'accueil garde sinon l'ancienne page en cache une dizaine de minutes.
 async function update(){
   const idle=()=>now===''&&!flying&&!$('cfg').open&&!$('player').open;
