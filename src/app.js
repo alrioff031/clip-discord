@@ -257,7 +257,7 @@ async function publish(get,name,btn,say,note){
     try{lock=await navigator.wakeLock?.request('screen')}catch{}
     const r=await direct.post(await get(),name,x=>{btn.textContent='Envoi '+Math.round(x*100)+' %'},ctl.signal,note?.value);
     say(r==='sure'?'Publié dans le canal.':'Envoyé. Vérifie dans le canal.');
-    if(note){note.value='';fit()}
+    if(note){note.value='';note.oninput()}
   }catch(e){say(e.message||'Envoi impossible.')}
   finally{btn.textContent=label;flying=null;try{lock?.release()}catch{}}
 }
@@ -341,6 +341,7 @@ if(SOLO){
   $('player').onclose=unwatch;$('px').onclick=()=>$('player').close();
   $('player').onclick=e=>{if(e.target===$('player')||e.target.id==='pbox')$('player').close()};
 }
+const drafts=new Map();
 function paint(){
   if(flying&&flying.btn.closest?.('#hlist'))return;
   const box=$('hist');if(!box)return;
@@ -363,7 +364,10 @@ function paint(){
     if(IOS)go.style.flex='2 1 0';
     del.onclick=()=>{if(del.dataset.ok){forget(c.id).then(load)}else{del.dataset.ok=1;del.textContent='Confirmer';setTimeout(()=>{delete del.dataset.ok;del.textContent='Supprimer'},4e3)}};
     if(direct.isOn()){go.className='mini';go.textContent=TOUCH?'Partager':'Télécharger';go.style.flex='';
-      const pub=el('button','mini hotb','Publier');pub.onpointerdown=go.onpointerdown;pub.onclick=()=>publish(()=>getClip(c),name,pub,say);acts.append(pub)}
+      // Case de message propre à chaque clip ; le brouillon survit au rafraîchissement de la liste.
+      const box=el('textarea','cnote');box.rows=1;box.maxLength=2000;box.enterKeyHint='done';box.placeholder='Message avec la vidéo (facultatif)';box.setAttribute('aria-label','Message avec la vidéo');
+      box.value=drafts.get(c.id)||'';box.oninput=()=>{box.value?drafts.set(c.id,box.value):drafts.delete(c.id);fit(box)};requestAnimationFrame(()=>fit(box));acts.append(box);
+      const pub=el('button','mini hotb','Publier');pub.onpointerdown=go.onpointerdown;pub.onclick=()=>publish(()=>getClip(c),name,pub,say,box);acts.append(pub)}
     acts.append(go);
     if(TOUCH&&!IOS){const sv=el('button','mini','Enregistrer');sv.onclick=async()=>{try{download(await getClip(c),name);say('Vidéo téléchargée.')}catch{lost()}};acts.append(sv)}
     acts.append(del);li.append(im,tx1,acts);return li}));
@@ -427,8 +431,8 @@ function custom(){for(const r of document.querySelectorAll('[name=keep]'))r.chec
 for(const r of document.querySelectorAll('[name=keep]'))r.onchange=()=>{const n=+r.value;to.value=n?info.dur.toFixed(1):Math.min(LONG,info.dur).toFixed(1);from.value=n?Math.max(0,info.dur-n).toFixed(1):0;vid.pause();seek(A());refresh()};
 blocks(0);paint();load();
 // Case de message : elle grandit avec le texte.
-function fit(){const n=$('note');n.style.height='';n.style.height=Math.min(n.scrollHeight+4,150)+'px'}
-$('note').oninput=fit;
+function fit(n=$('note')){n.style.height='';if(n.scrollHeight)n.style.height=Math.min(n.scrollHeight+4,150)+'px'}
+$('note').oninput=()=>fit();
 if(SOLO){$('direct').onclick=()=>publish(()=>blob,'clip-'+Date.now()+'.mp4',$('direct'),t=>$('dmsg').textContent=t,$('note'));direct.start(setDirect)}
 // Mise à jour automatique : l'icône d'accueil garde sinon l'ancienne page en cache une dizaine de minutes.
 async function update(){
