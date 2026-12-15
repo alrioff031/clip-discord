@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-solo data-v="22"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr" data-solo data-v="23"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clip Discord</title>
 <meta name="description" content="Réduis tes clips de jeu à moins de 20 Mo, gratuitement, sur ton téléphone.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Clip Discord"><meta property="og:url" content="https://alrioff031.github.io/clip-discord/"><meta property="og:title" content="Clip Discord"><meta property="og:description" content="Réduis tes clips de jeu à moins de 20 Mo et publie-les en 1080p, gratuitement et sans Nitro."><meta property="og:image" content="https://alrioff031.github.io/clip-discord/captures/apercu.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="L'appli Clip Discord avec un clip prêt à publier"><meta name="twitter:card" content="summary_large_image">
@@ -60,9 +60,9 @@ h1{margin:0;font-size:clamp(31px,9.74vw,38px);line-height:1;font-weight:800;font
 /* États */
 [data-step=edit] .blocks{display:none}[data-step=edit] .in{gap:14px}[data-step=edit] .read{margin:0}[data-step=edit] .read b{font-size:30px}
 [data-step=edit] .win,[data-step=work] .win{height:auto;aspect-ratio:350/205}
-[data-step=edit] .win,[data-step=work] .win,[data-step=done] .win{background-color:transparent}[data-step=done] .win{--k:var(--mn);flex:1 1 180px;height:auto;min-height:160px;max-height:214px}
+[data-step=edit] .win,[data-step=work] .win,[data-step=done] .win{background-color:transparent}[data-step=done] .win{--k:var(--mn);flex:1 0 150px;height:auto;min-height:150px;max-height:214px}
 [data-step=done] .win video{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px)}
-[data-step=done] main{height:100vh;height:100dvh;min-height:680px}[data-step=done] .hero,[data-step=work] .hero{flex:1;display:flex;flex-direction:column;min-height:0}[data-step=done] .in{flex:1;min-height:0}
+[data-step=done] main{min-height:100vh;min-height:100dvh}[data-step=done] .hero,[data-step=work] .hero{flex:1 0 auto;display:flex;flex-direction:column}[data-step=done] .in{flex:1 0 auto}
 [data-step=work] .in,[data-step=done] .in{gap:20px}
 [data-step=work] .read,[data-step=done] .read{order:1;flex-direction:column;align-items:flex-start;gap:12px;margin:0}
 [data-step=work] .blocks,[data-step=done] .blocks{order:2;height:44px;flex:none}
